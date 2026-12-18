@@ -1,0 +1,83 @@
+---
+title: "FinDataClean: a step-by-step guide"
+author: "Hamdan Bukenya Ntare"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{FinDataClean: a step-by-step guide}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+Prices downloaded from different websites come with different date formats
+(`02-Jan-13`, `2013-01-02`, `Jan 02, 2013`), different number formats
+(`40061,75`, `1462.42`, `28,501.21`) and different trading calendars.
+The FinDataClean command `DataClean()` turns such a file into two clean data sets with identical
+dates: asset prices and log returns.
+
+## Step 1: Arrange the raw data
+
+Put each asset's dates and prices side by side in one CSV file, each asset
+with its own `Date` column; a blank column between assets is fine:
+
+| Date | JSE | | Date | SPX | | Date | BTC |
+|---|---|---|---|---|---|---|---|
+| 02-Jan-13 | 40061,75 | | 2013-01-02 | 1462.42 | | Jan 02, 2013 | 13.3 |
+| 03-Jan-13 | 40245,01 | | 2013-01-03 | 1459.37 | | Jan 03, 2013 | 13.4 |
+
+The package includes such a file with 32 assets:
+
+```{r}
+library(FinDataClean)
+SAIndices_ForeignIndices_Forex_Cryptos[1:3, 1:8]
+```
+
+## Step 2: Clean
+
+```{r}
+res <- DataClean(SAIndices_ForeignIndices_Forex_Cryptos, verbose = FALSE)
+res
+```
+
+For your own file, save it in the working directory (`getwd()`) and give its
+name: `DataClean("MyPrices.csv")`.
+
+## Step 3: Use or save the clean data
+
+```{r}
+head(res$prices[, 1:6], 3)
+head(res$returns[, 1:6], 3)
+```
+
+```{r, eval = FALSE}
+DataClean("SAIndices_ForeignIndices_Forex_Cryptos.csv", save = TRUE)
+# or, for a result already in R:
+SaveClean(res)
+```
+
+This writes `SAIndices_ForeignIndices_Forex_Cryptos_prices.csv` and
+`SAIndices_ForeignIndices_Forex_Cryptos_returns.csv` to the working
+directory.
+
+## Step 4: Change the defaults
+
+```{r}
+f <- system.file("extdata", "SAIndices_ForeignIndices_Forex_Cryptos.csv",
+                 package = "FinDataClean")
+res2 <- DataClean(f, assets = c("JSE", "SPX", "ZARUSD", "BTC"),
+                  start = "2020-01-01", end = "2024-12-31",
+                  lower = -0.5, upper = 0.5, verbose = FALSE)
+res2$steps
+```
+
+US-style dates (month/day/year) are read by naming the format:
+`DataClean("file.csv", dateformats = "%m/%d/%Y")`.
+
+## Reference
+
+R Core Team (2026). R: A Language and Environment for Statistical
+Computing. R Foundation for Statistical Computing, Vienna, Austria.
+<https://www.R-project.org/>

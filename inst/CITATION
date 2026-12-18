@@ -1,0 +1,8 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "{FinDataClean}: Cleaning Financial Time Series Data from Different Sources",
+  author  = person(c("Hamdan", "Bukenya"), "Ntare"),
+  year    = "2026",
+  note    = "R package version 0.1.0",
+  url     = "https://CRAN.R-project.org/package=FinDataClean"
+)

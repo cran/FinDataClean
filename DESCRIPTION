@@ -1,0 +1,39 @@
+Package: FinDataClean
+Type: Package
+Title: Cleaning Financial Time Series Data from Different Sources
+Version: 0.1.0
+Authors@R: 
+    person(given = c("Hamdan", "Bukenya"),
+           family = "Ntare",
+           role = c("aut", "cre"),
+           email = "hamntare2013@hotmail.com")
+Description: Financial time series downloaded from different websites arrive
+    with different date formats, number formats and trading calendars, so
+    students, researchers and policymakers spend much time, and need advanced
+    spreadsheet skills, to clean them and keep only matching dates. From one
+    CSV file holding each asset's dates and prices, DataClean() parses the
+    dates and numbers whatever their format, keeps only the dates common to
+    all assets, removes zero and negative prices, computes log returns, keeps
+    only returns within the -1 to 1 range (by default -0.999 to 0.999), and
+    returns two data sets with identical dates, one of asset prices and one of
+    log returns, which can be saved as CSV files. Only base R is required. A
+    raw data set of South African and foreign stock indices, exchange rates
+    and Bitcoin prices is included, and a vignette explains the application
+    of the package step by step.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1.0)
+Imports: stats, utils
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL:
+        https://github.com/Ntare2013/SAIndices_ForeignIndices_Forex_Cryptos
+RoxygenNote: 7.3.1
+NeedsCompilation: no
+Packaged: 2026-11-24 14:31:14 UTC; root
+Author: Hamdan Bukenya Ntare [aut, cre]
+Maintainer: Hamdan Bukenya Ntare <hamntare2013@hotmail.com>
+Repository: CRAN
+Date/Publication: 2026-12-18 15:30:20 UTC
